@@ -24,7 +24,7 @@ These rules apply to Developer and Debugger when they open a PR, and to Reviewer
 
 **Stack only the steps of one slice.** Every other PR branches from the default branch, even when its slice builds on one that hasn't merged yet: wait for that merge instead. Repos squash-merge, and a PR stacked on another slice's branch has to be conflict-merged every time something below it lands, which makes it impossible to review.
 
-**A stack lands in one go, once every PR in it has been reviewed and approved.** Merge it down: the top PR into the branch below it, then that one into the next, and the bottom PR into the default branch last. The default branch sees one merge and runs CI/CD once for the whole stack.
+**A stack merges bottom up, once every PR in it has been reviewed and approved.** Squash-merge the bottom PR into the default branch, and GitHub retargets the next PR to it. The squash rewrites the history under the PRs above, so before you merge the next one, rebase it onto the default branch (`git rebase --onto origin/<default> <old base> <branch>`, then `git push --force-with-lease`). Repeat up the stack.
 
 ## Title
 
@@ -42,7 +42,7 @@ Use these sections, in this order. Leave a section out only when it would say no
 
 ```markdown
 ## Stack
-<Only in a stacked PR. First line: "Stacked on #<n>", or "Bottom of the stack" for the first PR. Then every step, bottom first, with its PR number and one line on what it adds, marking this one.>
+<Only in a stacked PR. First line: "Stacked on #<n>: merge that first", or "Bottom of the stack" for the first PR. Then every step, bottom first, with its PR number and one line on what it adds, marking this one.>
 
 ## Why
 <The same task as the title (ID in full, or the task name) and what breaks or changes for the user without this. One or two sentences.>
