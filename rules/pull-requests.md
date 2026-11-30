@@ -6,13 +6,13 @@ These rules apply to Developer and Debugger when they open a PR, and to Reviewer
 
 - **The work is complete and the brief asked for a PR.** Never open one to save progress.
 - **It's one vertical slice.** If the body would have to explain why new code has no callers, it's a layer PR. Stop and report instead of opening it.
-- **It's at most 300 changed lines.** Over 200 is allowed with a reason (see Size and stacking).
+- **It's at most 300 changed lines,** unless it's a step that can't be split any thinner (see Size and stacking). Over 200 needs a reason.
 - **A migration was run locally** (up, down, then up again) against a real database, and the app still loads. If you couldn't run it, don't open the PR; report why.
 - **Tests, type-check and lint pass** with the project's commands, in this session.
 
 ## Size and stacking
 
-**No PR goes over 300 changed lines; over 200 is a warning.** Count the added lines in `git diff --numstat <base>...HEAD`, where the base is the branch the PR targets. Tests and CSS count. Migrations, generated files and lockfiles don't. Measure each PR before you open it, not after. A PR of 201 to 300 lines opens, and its How to review says why it can't be thinner. Over 300, it doesn't open: deliver it as a stack.
+**No PR goes over 300 changed lines; over 200 is a warning.** Count the added lines in `git diff --numstat <base>...HEAD`, where the base is the branch the PR targets. Tests and CSS count. Migrations, generated files and lockfiles don't. Measure each PR before you open it, not after. A PR of 201 to 300 lines opens, and its How to review says why it can't be thinner. Over 300, it doesn't open: deliver it as a stack, unless it's a step that can't be split any thinner (step 4).
 
 **Plan the PRs before you write any code.** If the slice won't fit under the cap, it's still one dispatch: you build all of it in one pass, but deliver it as a stack of PRs.
 
@@ -20,7 +20,7 @@ These rules apply to Developer and Debugger when they open a PR, and to Reviewer
    Replacing something that works is different. If the replacement can't fit under the cap, build it behind the project's feature flag, off by default. The top step switches it on and deletes the old version and the flag. New functionality follows the flag rule in `engineering.md`.
 2. **One branch per step,** each cut from the branch below it. Use the brief's branch name with a `-<n>` step suffix.
 3. **Open each PR on the branch below:** `gh pr create --base <branch below>`. The bottom PR targets the default branch.
-4. **If one step can't fit in 300 lines and still work end to end,** stop and report it before you write it. Never split it by layer to get under.
+4. **If one step can't be split any thinner and still work end to end,** that one PR goes over the cap. Never split it by layer to get under. In How to review, say what the smallest working piece is and why nothing thinner works on its own.
 
 **Stack only the steps of one slice.** Every other PR branches from the default branch, even when its slice builds on one that hasn't merged yet: wait for that merge instead. Repos squash-merge, and a PR stacked on another slice's branch has to be conflict-merged every time something below it lands, which makes it impossible to review.
 
